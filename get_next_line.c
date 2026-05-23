@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:49:24 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/23 20:07:17 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/23 21:37:24 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-char	*read_store(int fd, char *stash)
+static char	*read_store(int fd, char *stash)
 {
 	char	*buffer;
 	char	*tmp;
@@ -48,19 +48,19 @@ char	*read_store(int fd, char *stash)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
-			//free_all(stash, buffer);
+			return (free_all(stash, buffer));
 		buffer[bytes_read] = '\0';
 		tmp = strjoin_gnl(stash, buffer);
 		free (stash);
 		if (!tmp)
-			//free_all(stash, buffer);
+			return (free_all(stash, buffer));
 		stash = tmp;
 	}
 	free (buffer);
 	return (stash);
 }
 
-char	*extract_line(char *stash)
+static char	*extract_line(char *stash)
 {
 	int		i;
 	char	*line;
@@ -78,7 +78,7 @@ char	*extract_line(char *stash)
 	return (line);
 }
 
-char	*save_rest(char *stash)
+static char	*save_rest(char *stash)
 {
 	char	*rest;
 	int		i;
@@ -99,12 +99,13 @@ char	*save_rest(char *stash)
 	return (rest);
 }
 
-/*static char	*free_all(char *stash, char *buffer)
+static char	*free_all(char *stash, char *buffer)
 {
 	free (stash);
 	free (buffer);
 	return (NULL);
-}*/
+}
+
 /*
 void	print(char *stash)
 {
