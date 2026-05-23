@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/19 15:36:36 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/22 19:37:11 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/23 19:01:24 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ char	*strjoin_gnl(char *s1, char *s2)
 	strlcpy_gnl(new_stash, s1, (len_s1 + 1));
 	strlcpy_gnl(new_stash + len_s1, s2, (len_s1 + len_s2 + 1));
 	return (new_stash);
-}//hacer free aqui en caso 
+}
 
 int	strlen_gnl(char *str)
 {
@@ -73,7 +73,8 @@ int	strlen_gnl(char *str)
 		i++;
 	return (i);
 }
-int		strlcpy_gnl(char *s1, char *s2, int size)
+
+int	strlcpy_gnl(char *s1, char *s2, int size)
 {
 	int	i;
 	int	s_len;
@@ -108,14 +109,3 @@ char	*strchr_gnl(char *s, int c)
 		return ((char *)(s + i));
 	return (NULL);
 }
-//leemos, pasamos al buffer 
-//acumulamos en la variable estatica
-//verificamos si hay salto de linea (o chequeamos si lo hay)
-//extraemos esa linea 
-//guardamos el resto
-//siguiente llamada
-/*
-char	*read(int fd)
-{
-	fd O_RDONLY
-}*/

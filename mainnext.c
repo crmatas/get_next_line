@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mainnext.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/23 18:40:18 by crmatas-          #+#    #+#             */
+/*   Updated: 2026/05/23 18:40:46 by crmatas-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -13,7 +25,6 @@ int	main(void)
 	int		bytes_read;
 
 	fd = open("text.txt", O_RDONLY);
-
 	if (fd == -1)
 		return (1);
 	bytes_read = 1;

@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/15 16:49:24 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/22 19:38:35 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/23 20:07:17 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,52 +14,46 @@
 
 char	*get_next_line(int fd)
 {
-	char	*line;
+	char		*line;
 	static char	*stash;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	if (!stash)
+	{
+		stash = malloc(1);
+		if (!stash)
+			return (NULL);
+		stash[0] = '\0';
+	}
 	stash = read_store(fd, stash);
 	if (!stash)
 		return (NULL);
 	line = extract_line(stash);
 	stash = save_rest(stash);
-	return(line);
+	return (line);
 }
+
 char	*read_store(int fd, char *stash)
 {
 	char	*buffer;
 	char	*tmp;
 	int		bytes_read;
 
-	if (!stash)
-	{
-		stash = malloc(1);
-			if (!stash)
-				return (NULL);
-		stash[0] = '\0';
-	}
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
 	bytes_read = 1;
 	while (!strchr_gnl(stash, '\n') && bytes_read > 0)
 	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE); //si da -1 es por que hubo error de lectura
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
-		{
-			free (buffer);
-			free (stash);
-			return (NULL);
-		}
+			//free_all(stash, buffer);
 		buffer[bytes_read] = '\0';
-		tmp = strjoin_gnl(stash, buffer); //if returns a new malloc and dont free stash, leaks.
-		free (stash); //libero stash
+		tmp = strjoin_gnl(stash, buffer);
+		free (stash);
 		if (!tmp)
-		{
-			free (buffer);
-			return (NULL);
-		}
+			//free_all(stash, buffer);
 		stash = tmp;
 	}
 	free (buffer);
@@ -70,7 +64,7 @@ char	*extract_line(char *stash)
 {
 	int		i;
 	char	*line;
-	
+
 	if (!stash || stash[0] == '\0')
 		return (NULL);
 	i = 0;
@@ -78,7 +72,7 @@ char	*extract_line(char *stash)
 		i++;
 	if (stash[i] == '\n')
 		i++;
-	line = substr_gnl(stash ,0 , i);
+	line = substr_gnl(stash, 0, i);
 	if (!line)
 		return (NULL);
 	return (line);
@@ -90,7 +84,7 @@ char	*save_rest(char *stash)
 	int		i;
 
 	i = 0;
-	while (stash[i]  && stash[i] != '\0')
+	while (stash[i] && stash[i] != '\0')
 		i++;
 	if (stash[i] == '\0')
 	{
@@ -98,13 +92,20 @@ char	*save_rest(char *stash)
 		return (NULL);
 	}
 	i++;
-	rest = substr_gnl(stash, i, (strlen(stash) - i));
+	rest = substr_gnl(stash, i, (strlen_gnl(stash) - i));
 	free (stash);
 	if (!rest)
 		return (NULL);
 	return (rest);
 }
 
+/*static char	*free_all(char *stash, char *buffer)
+{
+	free (stash);
+	free (buffer);
+	return (NULL);
+}*/
+/*
 void	print(char *stash)
 {
 	printf("%s", stash);
@@ -124,7 +125,7 @@ int	main(void)
 	free (buffer);
 	close (fd);
 	return (0);
-}
+}*/
 
 //para mi main fd = open(file, O_RDONLY);
 //leer un archivo completo 
