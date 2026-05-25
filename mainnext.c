@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/23 18:40:18 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/23 21:36:23 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/25 16:36:54 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,18 @@
 #include <stdio.h>
 #include "get_next_line.h"
 
-#ifndef BUFFER_SIZE
-# define BUFFER_SIZE 3
-#endif
 
 int main(void)
 {
 	int fd = open("text.txt", O_RDONLY);
 	char *line;
 
-	while ((line = get_next_line(fd)) != NULL)
+	line = get_next_line(fd);
+	while (line != NULL)
 	{
 		printf("%s", line);
 		free(line);
+		line = get_next_line(fd);
 	}
 	close(fd);
 }
