@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/25 19:09:03 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/25 19:16:54 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/25 20:18:40 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,21 +92,20 @@ char	*get_next_line(int fd)
 {
 	char		*line;
 	static char	*stash[1024];
-	int	i;
 
-	if (fd < 0 || fd > stash || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!stash)
+	if (!stash[fd])
 	{
-		stash[] = malloc(1);
-		if (!stash)
+		stash[fd] = malloc(1);
+		if (!stash[fd])
 			return (NULL);
-		stash[0] = '\0';
+		 //stash[0] = '\0';
 	}
-	stash[] = read_store(fd, stash);
-	if (!stash)
+	stash[fd] = read_store(fd, stash[fd]);
+	if (!stash[fd])
 		return (NULL);
-	line = extract_line(stash);
-	stash[] = save_rest(stash);
+	line = extract_line(stash[fd]);
+	stash[fd] = save_rest(stash[fd]);
 	return (line);
 }
