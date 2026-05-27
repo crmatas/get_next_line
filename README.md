@@ -1,6 +1,6 @@
-# get_next_line
+_This project has been created as part of the 42 curriculum by crmatas-_
 
-## 📖 About
+## About
 
 `get_next_line` is a project from the 42 curriculum whose objective is to create a function capable of reading a file descriptor line by line.
 
@@ -18,7 +18,7 @@ This project introduces important low-level programming concepts such as:
 
 ---
 
-# 🧠 Prototype
+# Prototype
 
 ```c
 char *get_next_line(int fd);
@@ -26,7 +26,7 @@ char *get_next_line(int fd);
 
 ---
 
-# ⚙️ How it works
+# How it works
 
 `get_next_line()` reads from a file descriptor until it encounters:
 
@@ -35,26 +35,9 @@ char *get_next_line(int fd);
 
 The function stores partial reads inside a static buffer called `stash`, allowing the program to continue reading correctly between calls.
 
-Example:
-
-```txt
-Hello
-World
-42
-```
-
-Calling `get_next_line(fd)` repeatedly returns:
-
-```c
-"Hello\n"
-"World\n"
-"42"
-NULL
-```
-
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```bash
 .
@@ -66,7 +49,7 @@ NULL
 
 ---
 
-# 🔧 Compilation
+# Compilation
 
 Compile with:
 
@@ -82,7 +65,7 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=1 *.c
 
 ---
 
-# 🚀 Usage
+#  Usage
 
 Example `main.c`:
 
@@ -114,11 +97,7 @@ int	main(void)
 
 ---
 
-# 📚 Concepts Learned
-
 ## Static Variables
-
-The project heavily relies on static variables.
 
 ```c
 static char *stash;
@@ -222,7 +201,55 @@ static char *stash[1024];
 
 ---
 
+#  Usage
+
+Example `main_bonus.c`:
+
+```c
+
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
+#include "get_next_line.h"
+
+
+int main(void)
+{
+	char	*line;
+	int		fd1;
+	int		fd2;
+	int 	fd3;
+	int		i;
+	
+	fd1 = open("text.txt", O_RDONLY);
+	fd2 = open("text2.txt", O_RDONLY);
+	fd3 = open("text3.txt", O_RDONLY);
+	i = 1;
+	while (i < 7)
+	{
+		line = get_next_line(fd1);
+		if (line)
+		{
+			printf("%s\n", line);
+		}
+		printf("%s\n", line);
+		free(line);
+		line = get_next_line(fd2);
+		printf("line [%02d]: %s\n", i, line);
+		free(line);
+		line = get_next_line(fd3);
+		printf("line [%02d]: %s\n", i, line);
+		free(line);
+		i++;
+	}
+	close(fd1);
+	close(fd2);
+	close(fd3);
+}
+```
 #  Resources
+
+https://www.it.uc3m.es/pbasanta/asng/PRJ/Description/ASStyleGuide_es.html 
 
 ## File Descriptors & read()
 
@@ -272,20 +299,3 @@ valgrind ./a.out
 ```
 
 ---
-
-# ✅ Final Notes
-
-`get_next_line` is one of the first projects at 42 that teaches how real file reading works internally.
-
-It reinforces understanding of:
-
-* memory ownership
-* persistent state
-* manual buffering
-* low-level I/O
-* defensive programming
-
-
-
-
-https://www.it.uc3m.es/pbasanta/asng/PRJ/Description/ASStyleGuide_es.html 

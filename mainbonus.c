@@ -6,7 +6,7 @@
 /*   By: crmatas- <crmatas-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 18:48:44 by crmatas-          #+#    #+#             */
-/*   Updated: 2026/05/26 19:10:28 by crmatas-         ###   ########.fr       */
+/*   Updated: 2026/05/28 00:34:49 by crmatas-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,15 @@ int main(void)
 	
 	fd1 = open("text.txt", O_RDONLY);
 	fd2 = open("text2.txt", O_RDONLY);
-	fd3 = open("text.3txt", O_RDONLY);
+	fd3 = open("text3.txt", O_RDONLY);
 	i = 1;
 	while (i < 7)
 	{
 		line = get_next_line(fd1);
+		if (line)
+		{
+			printf("Tenemos basura y es...-> %s\n", line);
+		}
 		printf("%s", line);
 		free(line);
 		line = get_next_line(fd2);
